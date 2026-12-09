@@ -1,4 +1,6 @@
 # TP10DPBO2526C1
+#JANJI
+Saya Muhammad Ilal Zhafran dengan NIM 2502623 mengerjakan Tp 10 dalam mata kuliah DPBO untuk keberkahanNya maka saya tidak melakukan kecurangan seperti yang telah dispesifikasikan. Aamiin
 
 ## Deskripsi Tema
 Aplikasi ini mengelola data akademik sekolah (**SMA Nusantara**), mencakup pengelolaan data guru, kelas beserta wali kelas, siswa, serta pencatatan nilai akademik per semester.
