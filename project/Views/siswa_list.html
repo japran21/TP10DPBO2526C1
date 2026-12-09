@@ -1,0 +1,33 @@
+<div class="page-header">
+    <div>
+        <h1>Data Siswa</h1>
+        <p class="page-subtitle">Daftar siswa aktif SMA Nusantara beserta kelas penempatannya.</p>
+    </div>
+    <a href="index.php?entity=siswa&action=create" class="btn btn-primary">+ Tambah Siswa</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">Daftar Siswa</span>
+        <span class="card-meta">Total: {{TOTAL_DATA}} siswa</span>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>NIS</th>
+                    <th>Nama Siswa</th>
+                    <th>Kelas</th>
+                    <th>Jenis Kelamin</th>
+                    <th>Tanggal Lahir</th>
+                    <th>Alamat</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{TABLE_ROWS}}
+            </tbody>
+        </table>
+    </div>
+</div>

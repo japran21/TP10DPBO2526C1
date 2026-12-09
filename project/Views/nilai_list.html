@@ -1,0 +1,34 @@
+<div class="page-header">
+    <div>
+        <h1>Data Nilai Akademik</h1>
+        <p class="page-subtitle">Rekap nilai mata pelajaran siswa per semester beserta guru pengampu.</p>
+    </div>
+    <a href="index.php?entity=nilai&action=create" class="btn btn-primary">+ Input Nilai</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">Daftar Nilai Siswa</span>
+        <span class="card-meta">Total: {{TOTAL_DATA}} catatan &bull; Rata-rata: <strong>{{RATA_RATA_NILAI}}</strong></span>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Siswa</th>
+                    <th>Kelas</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Guru Pengampu</th>
+                    <th>Semester</th>
+                    <th class="text-right">Nilai &amp; Predikat</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{TABLE_ROWS}}
+            </tbody>
+        </table>
+    </div>
+</div>

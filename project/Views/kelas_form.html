@@ -1,0 +1,49 @@
+<div class="page-header">
+    <div>
+        <h1>{{FORM_TITLE}}</h1>
+        <p class="page-subtitle">{{FORM_SUBTITLE}}</p>
+    </div>
+    <a href="index.php?entity=kelas" class="btn btn-secondary">&larr; Kembali ke Daftar Kelas</a>
+</div>
+
+<div class="card form-card">
+    <div class="card-body">
+        <form method="POST" action="{{FORM_ACTION}}">
+            <input type="hidden" name="id_kelas" value="{{ID_KELAS}}">
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="nama_kelas">Nama Kelas</label>
+                    <input type="text" id="nama_kelas" name="nama_kelas" class="form-control" value="{{NAMA_KELAS}}" placeholder="Contoh: X IPA 1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tingkat">Tingkat</label>
+                    <select id="tingkat" name="tingkat" class="form-control" required>
+                        <option value="X" {{TINGKAT_X_SELECTED}}>Kelas X</option>
+                        <option value="XI" {{TINGKAT_XI_SELECTED}}>Kelas XI</option>
+                        <option value="XII" {{TINGKAT_XII_SELECTED}}>Kelas XII</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="ruangan">Lokasi Ruangan</label>
+                <input type="text" id="ruangan" name="ruangan" class="form-control" value="{{RUANGAN}}" placeholder="Contoh: Gedung A - Ruang 101" required>
+            </div>
+
+            <div class="form-group">
+                <label for="id_guru">Wali Kelas</label>
+                <select id="id_guru" name="id_guru" class="form-control" required>
+                    <option value="">-- Pilih Wali Kelas --</option>
+                    {{GURU_OPTIONS}}
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
+                <a href="index.php?entity=kelas" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="page-header">
+    <div>
+        <h1>{{FORM_TITLE}}</h1>
+        <p class="page-subtitle">{{FORM_SUBTITLE}}</p>
+    </div>
+    <a href="index.php?entity=guru" class="btn btn-secondary">&larr; Kembali ke Daftar Guru</a>
+</div>
+
+<div class="card form-card">
+    <div class="card-body">
+        <form method="POST" action="{{FORM_ACTION}}">
+            <input type="hidden" name="id_guru" value="{{ID_GURU}}">
+
+            <div class="form-group">
+                <label for="nip">Nomor Induk Pegawai (NIP)</label>
+                <input type="text" id="nip" name="nip" class="form-control" value="{{NIP}}" placeholder="Contoh: 198203142009011001" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nama_guru">Nama Lengkap &amp; Gelar</label>
+                <input type="text" id="nama_guru" name="nama_guru" class="form-control" value="{{NAMA_GURU}}" placeholder="Contoh: Drs. Hendra Wijaya, M.Pd." required>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="bidang_studi">Bidang Studi</label>
+                    <input type="text" id="bidang_studi" name="bidang_studi" class="form-control" value="{{BIDANG_STUDI}}" placeholder="Contoh: Matematika" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="no_hp">Nomor HP</label>
+                    <input type="text" id="no_hp" name="no_hp" class="form-control" value="{{NO_HP}}" placeholder="Contoh: 081223344501" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
+                <a href="index.php?entity=guru" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>

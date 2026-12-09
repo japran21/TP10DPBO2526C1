@@ -1,0 +1,59 @@
+<div class="page-header">
+    <div>
+        <h1>Dashboard Akademik Sekolah</h1>
+        <p class="page-subtitle">Ringkasan data guru, kelas, siswa, dan capaian nilai akademik SMA Nusantara.</p>
+    </div>
+    <a href="index.php?entity=nilai&action=create" class="btn btn-primary">+ Input Nilai Baru</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Total Guru</div>
+        <div class="stat-value">{{TOTAL_GURU}}</div>
+        <a href="index.php?entity=guru" class="stat-link">Kelola Guru &rarr;</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Total Kelas</div>
+        <div class="stat-value">{{TOTAL_KELAS}}</div>
+        <a href="index.php?entity=kelas" class="stat-link">Kelola Kelas &rarr;</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Total Siswa</div>
+        <div class="stat-value">{{TOTAL_SISWA}}</div>
+        <a href="index.php?entity=siswa" class="stat-link">Kelola Siswa &rarr;</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Catatan Nilai</div>
+        <div class="stat-value">{{TOTAL_NILAI}}</div>
+        <a href="index.php?entity=nilai" class="stat-link">Lihat Nilai &rarr;</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Rata-Rata Nilai</div>
+        <div class="stat-value">{{RATA_RATA_NILAI}}</div>
+        <a href="index.php?entity=nilai" class="stat-link">Rekap Akademik &rarr;</a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">5 Input Nilai Akademik Terbaru</span>
+        <a href="index.php?entity=nilai" class="btn btn-sm btn-secondary">Lihat Semua Nilai</a>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Siswa</th>
+                    <th>Kelas</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Guru Pengampu</th>
+                    <th>Semester</th>
+                    <th class="text-right">Nilai &amp; Predikat</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{RECENT_ROWS}}
+            </tbody>
+        </table>
+    </div>
+</div>

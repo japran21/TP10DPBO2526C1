@@ -1,0 +1,32 @@
+<div class="page-header">
+    <div>
+        <h1>Data Guru</h1>
+        <p class="page-subtitle">Daftar tenaga pendidik, NIP, bidang studi, serta jumlah kelas perwalian.</p>
+    </div>
+    <a href="index.php?entity=guru&action=create" class="btn btn-primary">+ Tambah Guru</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">Daftar Guru</span>
+        <span class="card-meta">Total: {{TOTAL_DATA}} guru</span>
+    </div>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>NIP</th>
+                    <th>Nama Guru</th>
+                    <th>Bidang Studi</th>
+                    <th>No. HP</th>
+                    <th>Wali Kelas</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{TABLE_ROWS}}
+            </tbody>
+        </table>
+    </div>
+</div>
