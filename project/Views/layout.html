@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{PAGE_TITLE}}</title>
+    <style>
+        :root {
+            --outer-bg: #dde2ec;
+            --shell-bg: #ffffff;
+            --center-bg: #f3f5f9;
+            --card-bg: #ffffff;
+            --primary: #6c82be;
+            --primary-dark: #4c63a4;
+            --coral: #ee8291;
+            --coral-soft: #fdebed;
+            --text-main: #232a3b;
+            --text-muted: #8b93a7;
+            --border: #eaedf4;
+            --shadow-shell: 0 24px 60px rgba(34, 46, 80, 0.10);
+            --shadow-card: 0 6px 20px rgba(35, 42, 59, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--outer-bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 1320px;
+            min-height: calc(100vh - 48px);
+            background-color: var(--shell-bg);
+            border-radius: 26px;
+            box-shadow: var(--shadow-shell);
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr) 275px;
+            overflow: hidden;
+        }
+
+        /* Left Sidebar */
+        .sidebar-left {
+            background-color: #ffffff;
+            padding: 28px 20px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 4px 8px;
+            margin-bottom: 24px;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #8890a4;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.9;
+        }
+
+        .nav-item:hover {
+            background-color: #f4f6fb;
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            color: var(--text-main);
+            font-weight: 700;
+            background-color: #f5f7fc;
+        }
+
+        .nav-item.active svg {
+            stroke: #232a3b;
+        }
+
+        .help-card {
+            background-color: #f6f8fc;
+            border-radius: 18px;
+            padding: 18px 14px 16px;
+            text-align: center;
+        }
+
+        .help-card h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 8px;
+        }
+
+        .help-card p {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+
+        /* Center Main Area */
+        .main-workspace {
+            background-color: var(--center-bg);
+            margin: 14px 0;
+            border-radius: 22px;
+            padding: 22px 26px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 4px;
+            width: 100%;
+            max-width: 340px;
+            box-shadow: 0 2px 10px rgba(35, 42, 59, 0.03);
+        }
+
+        .search-icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background-color: #dfe4f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #465068;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 6px 12px;
+            font-size: 0.86rem;
+            color: var(--text-main);
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .search-box input::placeholder {
+            color: #a0a8ba;
+        }
+
+        .topbar-date {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #4a5368;
+            white-space: nowrap;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background-color: #e9f8f1;
+            color: #146c43;
+            border: 1px solid #bce8d2;
+        }
+
+        .alert-error {
+            background-color: var(--coral-soft);
+            color: #a12c3c;
+            border: 1px solid #f7c5cc;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background-color: #ffffff;
+            border-radius: 18px;
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .hero-text h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+
+        .hero-text p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            max-width: 390px;
+        }
+
+        .hero-text .hero-link {
+            color: var(--coral);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .hero-text .hero-link:hover {
+            text-decoration: underline;
+        }
+
+        .hero-cta {
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 999px;
+            transition: background-color 0.15s ease;
+        }
+
+        .hero-cta:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .hero-illustration {
+            flex-shrink: 0;
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .view-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #4f586e;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 9px;
+            box-shadow: 0 2px 8px rgba(35, 42, 59, 0.04);
+        }
+
+        .view-all-btn:hover {
+            background-color: #eef1f8;
+        }
+
+        /* Class Gradient Cards */
+        .class-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .class-card {
+            border-radius: 16px;
+            padding: 18px 18px 16px;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 10px 24px rgba(72, 92, 150, 0.16);
+            transition: transform 0.16s ease;
+        }
+
+        .class-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .class-card-blue {
+            background: linear-gradient(135deg, #3b539f 0%, #6f86cb 100%);
+        }
+
+        .class-card-lavender {
+            background: linear-gradient(135deg, #5d73ba 0%, #8f9fd8 100%);
+        }
+
+        .class-card-coral {
+            background: linear-gradient(135deg, #a78ec3 0%, #f38894 100%);
+        }
+
+        .class-card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .avatar-stack {
+            display: flex;
+            align-items: center;
+        }
+
+        .mini-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.28);
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            font-size: 0.66rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: -6px;
+        }
+
+        .mini-avatar:first-child {
+            margin-left: 0;
+        }
+
+        .mini-count {
+            background-color: #ffffff;
+            color: #3b539f;
+        }
+
+        .class-card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.75rem;
+            opacity: 0.95;
+        }
+
+        .empty-card {
+            grid-column: 1 / -1;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+
+        /* Page Header & Cards for CRUD Pages */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .page-header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .page-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 18px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .card-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .card-body {
+            padding: 22px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        thead th {
+            color: #464e62;
+            font-weight: 700;
+            text-align: left;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #f1f3f9;
+            vertical-align: middle;
+            color: #3f475b;
+        }
+
+        tbody tr:hover {
+            background-color: #fafbfe;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .muted-text {
+            color: var(--text-muted);
+            font-size: 0.76rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 16px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .table-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background-color: #dfe6f6;
+            color: #475d99;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .badge-class {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Status & Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-indigo {
+            background-color: #e6ebf8;
+            color: #445b9d;
+        }
+
+        .badge-green {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-amber {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-slate {
+            background-color: #edf0f7;
+            color: #4a5368;
+        }
+
+        .badge-blue {
+            background-color: #e2eafc;
+            color: #2c4a9a;
+        }
+
+        .badge-pink {
+            background-color: #fde8ec;
+            color: #b43c54;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .status-done {
+            color: #4e649f;
+        }
+        .status-done .status-dot {
+            background-color: #6b81bd;
+        }
+
+        .status-good {
+            color: #367b63;
+        }
+        .status-good .status-dot {
+            background-color: #4ba887;
+        }
+
+        .status-pending {
+            color: #d65b6c;
+        }
+        .status-pending .status-dot {
+            background-color: #ee8291;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.15s ease, transform 0.05s ease;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: #ffffff;
+            color: #4b556b;
+            border-color: #dfe4f0;
+        }
+
+        .btn-secondary:hover {
+            background-color: #eef1f8;
+        }
+
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 0.76rem;
+        }
+
+        .btn-edit {
+            background-color: #eef2fa;
+            color: #455c9c;
+        }
+
+        .btn-edit:hover {
+            background-color: #dfe6f6;
+        }
+
+        .btn-delete {
+            background-color: var(--coral-soft);
+            color: #c24253;
+        }
+
+        .btn-delete:hover {
+            background-color: #fbd7dc;
+        }
+
+        .actions-cell {
+            white-space: nowrap;
+        }
+
+        .inline-form {
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        /* Forms */
+        .form-card {
+            max-width: 680px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #3f475b;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            background-color: #f8f9fd;
+            border: 1px solid #dfe4f0;
+            border-radius: 11px;
+            font-family: inherit;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 130, 190, 0.16);
+        }
+
+        textarea.form-control {
+            min-height: 88px;
+            resize: vertical;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Right Sidebar */
+        .sidebar-right {
+            background-color: #ffffff;
+            padding: 26px 22px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .profile-box {
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            background: #b7c5e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(108, 130, 190, 0.25);
+        }
+
+        .profile-box h3 {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .profile-box p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .profile-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 26px;
+            border-radius: 999px;
+        }
+
+        .profile-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Calendar Widget */
+        .calendar-box {
+            font-size: 0.76rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .calendar-month {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .cal-nav-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid #e5e8f2;
+            background: #ffffff;
+            color: #5b647a;
+            cursor: pointer;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cal-nav-btn:hover {
+            background-color: #f3f5f9;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+
+        .cal-weekday {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #464e62;
+            padding-bottom: 6px;
+        }
+
+        .cal-day {
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+            font-size: 0.73rem;
+            color: #4b5367;
+            font-weight: 500;
+        }
+
+        .cal-day.muted {
+            color: #cbd1df;
+        }
+
+        .cal-day.today {
+            background-color: var(--coral);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .cal-day.highlight {
+            background-color: #8295cc;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .cal-day.soft {
+            background-color: #e6ebf7;
+            color: #53669b;
+            font-weight: 600;
+        }
+
+        /* Reminders / Ringkasan */
+        .reminders-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .reminder-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .reminder-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            padding: 4px 2px;
+            border-radius: 10px;
+            transition: background-color 0.14s ease;
+        }
+
+        .reminder-item:hover {
+            background-color: #f6f8fc;
+        }
+
+        .reminder-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background-color: #edf1fa;
+            color: #5d73b4;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .reminder-info strong {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .reminder-info span {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1120px) {
+            .app-shell {
+                grid-template-columns: 200px minmax(0, 1fr);
+            }
+            .sidebar-right {
+                grid-column: 1 / -1;
+                border-top: 1px solid var(--border);
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                align-items: start;
+            }
+        }
+
+        @media (max-width: 780px) {
+            body {
+                padding: 10px;
+            }
+            .app-shell {
+                grid-template-columns: 1fr;
+                border-radius: 18px;
+            }
+            .sidebar-left {
+                padding: 16px;
+            }
+            .brand {
+                margin-bottom: 10px;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .help-card {
+                display: none;
+            }
+            .main-workspace {
+                margin: 0 10px 10px;
+                padding: 16px;
+            }
+            .hero-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .class-cards-grid,
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Sidebar Kiri -->
+        <aside class="sidebar-left">
+            <div>
+                <a class="brand" href="index.php?entity=dashboard">
+                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect x="3" y="4" width="11" height="22" rx="5.5" fill="#3b539f"/>
+                        <circle cx="22.5" cy="9.5" r="5" fill="#ee8291"/>
+                        <rect x="17" y="17" width="11" height="10" rx="5" fill="#7c91cf"/>
+                    </svg>
+                    <span>SMA Nusantara</span>
+                </a>
+
+                <nav class="nav-menu">
+                    <a href="index.php?entity=dashboard" class="nav-item {{NAV_DASHBOARD_ACTIVE}}">
+                        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="index.php?entity=kelas" class="nav-item {{NAV_KELAS_ACTIVE}}">
+                        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        <span>Data Kelas</span>
+                    </a>
+                    <a href="index.php?entity=guru" class="nav-item {{NAV_GURU_ACTIVE}}">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>Data Guru</span>
+                    </a>
+                    <a href="index.php?entity=siswa" class="nav-item {{NAV_SISWA_ACTIVE}}">
+                        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        <span>Data Siswa</span>
+                    </a>
+                    <a href="index.php?entity=nilai" class="nav-item {{NAV_NILAI_ACTIVE}}">
+                        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        <span>Data Nilai</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="help-card">
+                <svg width="88" height="62" viewBox="0 0 100 72" fill="none" aria-hidden="true">
+                    <circle cx="50" cy="36" r="26" fill="#e5eaf7"/>
+                    <rect x="26" y="45" width="48" height="7" rx="3.5" fill="#6c82be"/>
+                    <rect x="35" y="25" width="30" height="20" rx="4" fill="#ffffff" stroke="#6c82be" stroke-width="2"/>
+                    <circle cx="70" cy="18" r="10" fill="#ee8291"/>
+                    <text x="70" y="21" text-anchor="middle" fill="#ffffff" font-size="7" font-weight="700" font-family="sans-serif">SIA</text>
+                </svg>
+                <h4>Butuh Bantuan?</h4>
+                <p>Kelola data kelas, guru, siswa, dan nilai akademik dengan cepat.</p>
+            </div>
+        </aside>
+
+        <!-- Konten Utama Tengah -->
+        <main class="main-workspace">
+            <div class="topbar">
+                <div class="search-box">
+                    <span class="search-icon-btn" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </span>
+                    <input type="text" id="tableSearch" placeholder="Cari data di halaman ini...">
+                </div>
+                <div class="topbar-date">{{CURRENT_DATE}}</div>
+            </div>
+
+            {{FLASH_MESSAGE}}
+            {{CONTENT}}
+        </main>
+
+        <!-- Sidebar Kanan -->
+        <aside class="sidebar-right">
+            <div class="profile-box">
+                <div class="profile-avatar" aria-hidden="true">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="24" r="11" fill="#ffffff"/>
+                        <path d="M14 54c2-11 10-16 18-16s16 5 18 16" fill="#ffffff"/>
+                    </svg>
+                </div>
+                <h3>Admin Akademik</h3>
+                <p>SMA Nusantara</p>
+                <a href="index.php?entity=nilai&action=create" class="profile-btn">Input Nilai</a>
+            </div>
+
+            <div class="calendar-box">
+                <div class="calendar-header">
+                    <button type="button" class="cal-nav-btn" id="calPrev" aria-label="Bulan sebelumnya">&lsaquo;</button>
+                    <span class="calendar-month" id="calMonthLabel">December 2026</span>
+                    <button type="button" class="cal-nav-btn" id="calNext" aria-label="Bulan berikutnya">&rsaquo;</button>
+                </div>
+                <div class="calendar-grid" id="calGrid">
+                    <div class="cal-weekday">Mon</div>
+                    <div class="cal-weekday">Tue</div>
+                    <div class="cal-weekday">Wed</div>
+                    <div class="cal-weekday">Thu</div>
+                    <div class="cal-weekday">Fri</div>
+                    <div class="cal-weekday">Sat</div>
+                    <div class="cal-weekday">Sun</div>
+                </div>
+            </div>
+
+            <div>
+                <div class="reminders-title">Ringkasan Akademik</div>
+                <div class="reminder-list">
+                    <a href="index.php?entity=kelas" class="reminder-item">
+                        <span class="reminder-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </span>
+                        <div class="reminder-info">
+                            <strong>{{SIDEBAR_TOTAL_KELAS}} Kelas Aktif</strong>
+                            <span>Kelola rombongan belajar</span>
+                        </div>
+                    </a>
+                    <a href="index.php?entity=guru" class="reminder-item">
+                        <span class="reminder-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </span>
+                        <div class="reminder-info">
+                            <strong>{{SIDEBAR_TOTAL_GURU}} Guru Pengampu</strong>
+                            <span>Data pendidik &amp; wali kelas</span>
+                        </div>
+                    </a>
+                    <a href="index.php?entity=siswa" class="reminder-item">
+                        <span class="reminder-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </span>
+                        <div class="reminder-info">
+                            <strong>{{SIDEBAR_TOTAL_SISWA}} Siswa Terdaftar</strong>
+                            <span>Biodata &amp; penempatan kelas</span>
+                        </div>
+                    </a>
+                    <a href="index.php?entity=nilai" class="reminder-item">
+                        <span class="reminder-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </span>
+                        <div class="reminder-info">
+                            <strong>Rata-rata Nilai: {{SIDEBAR_RATA_RATA}}</strong>
+                            <span>Total {{SIDEBAR_TOTAL_NILAI}} nilai tercatat</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        (function () {
+            // Pencarian langsung pada tabel di halaman aktif
+            var searchInput = document.getElementById('tableSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    var keyword = this.value.toLowerCase().trim();
+                    var rows = document.querySelectorAll('table tbody tr');
+                    rows.forEach(function (row) {
+                        if (row.querySelector('.empty-state')) return;
+                        var text = row.textContent.toLowerCase();
+                        row.style.display = text.indexOf(keyword) !== -1 ? '' : 'none';
+                    });
+                });
+            }
+
+            // Kalender mini dinamis pada panel kanan
+            var calGrid = document.getElementById('calGrid');
+            var calLabel = document.getElementById('calMonthLabel');
+            var prevBtn = document.getElementById('calPrev');
+            var nextBtn = document.getElementById('calNext');
+            if (!calGrid || !calLabel) return;
+
+            var now = new Date();
+            var viewYear = now.getFullYear();
+            var viewMonth = now.getMonth();
+            var monthNames = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+
+            function renderCalendar() {
+                while (calGrid.children.length > 7) {
+                    calGrid.removeChild(calGrid.lastChild);
+                }
+                calLabel.textContent = monthNames[viewMonth] + ' ' + viewYear;
+
+                var firstDay = new Date(viewYear, viewMonth, 1).getDay();
+                var startOffset = (firstDay + 6) % 7;
+                var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+                var prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+
+                for (var i = startOffset - 1; i >= 0; i--) {
+                    var prevCell = document.createElement('div');
+                    prevCell.className = 'cal-day muted';
+                    prevCell.textContent = prevMonthDays - i;
+                    calGrid.appendChild(prevCell);
+                }
+
+                for (var day = 1; day <= daysInMonth; day++) {
+                    var cell = document.createElement('div');
+                    cell.className = 'cal-day';
+                    cell.textContent = day;
+
+                    if (viewYear === now.getFullYear() && viewMonth === now.getMonth() && day === now.getDate()) {
+                        cell.className += ' today';
+                    } else if (day === 19 || day === 29) {
+                        cell.className += ' highlight';
+                    } else if (day === 2) {
+                        cell.className += ' soft';
+                    }
+                    calGrid.appendChild(cell);
+                }
+            }
+
+            prevBtn.addEventListener('click', function () {
+                viewMonth--;
+                if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+                renderCalendar();
+            });
+            nextBtn.addEventListener('click', function () {
+                viewMonth++;
+                if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+                renderCalendar();
+            });
+            renderCalendar();
+        })();
+    </script>
+</body>
+</html>

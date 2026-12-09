@@ -1,0 +1,66 @@
+<section class="hero-banner">
+    <div class="hero-text">
+        <h1>Selamat Datang, Admin Sekolah!</h1>
+        <p>
+            Kelola {{TOTAL_KELAS}} kelas aktif, {{TOTAL_GURU}} guru, dan {{TOTAL_SISWA}} siswa di SMA Nusantara.
+            <a href="index.php?entity=siswa" class="hero-link">Lihat data siswa</a>
+        </p>
+        <a href="index.php?entity=nilai&action=create" class="hero-cta">+ Input Nilai</a>
+    </div>
+    <div class="hero-illustration" aria-hidden="true">
+        <svg width="165" height="122" viewBox="0 0 180 132" fill="none">
+            <!-- Buku biru bawah -->
+            <polygon points="24,84 96,46 154,76 82,114" fill="#3a52d4"/>
+            <polygon points="24,84 82,114 82,126 24,96" fill="#2d42b3"/>
+            <polygon points="82,114 154,76 154,88 82,126" fill="#edf1fa"/>
+            <polyline points="85,117 150,82" stroke="#b9c5e8" stroke-width="1.5"/>
+            <!-- Buku pink tengah -->
+            <polygon points="32,61 104,23 162,53 90,91" fill="#f398a6"/>
+            <polygon points="32,61 90,91 90,103 32,73" fill="#dc7586"/>
+            <polygon points="90,91 162,53 162,65 90,103" fill="#ffffff"/>
+            <polyline points="93,94 158,59" stroke="#d5dcef" stroke-width="1.5"/>
+            <!-- Tablet / catatan atas -->
+            <polygon points="56,37 110,9 152,31 98,59" fill="#eef2fb" stroke="#7d90cf" stroke-width="2.2"/>
+            <polygon points="65,37 109,14 142,31 98,54" fill="#ffffff"/>
+            <line x1="80" y1="36" x2="112" y2="19" stroke="#9aa9dc" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="88" y1="41" x2="121" y2="24" stroke="#f092a0" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="97" y1="46" x2="129" y2="29" stroke="#9aa9dc" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <h2 class="section-title">Kelas Aktif</h2>
+        <a href="index.php?entity=kelas" class="view-all-btn">View All &rsaquo;</a>
+    </div>
+    <div class="class-cards-grid">
+        {{CLASS_CARDS}}
+    </div>
+</section>
+
+<section>
+    <div class="section-header">
+        <h2 class="section-title">Nilai Akademik Terbaru</h2>
+        <a href="index.php?entity=nilai" class="view-all-btn">View All &rsaquo;</a>
+    </div>
+    <div class="card">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kelas</th>
+                        <th>Nama Siswa</th>
+                        <th>Mata Pelajaran</th>
+                        <th>Guru Pengampu</th>
+                        <th>Nilai</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{RECENT_ROWS}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
